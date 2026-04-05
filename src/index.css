@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #030712;
+    color: #F9FAFB;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01", "ss02";
+  }
+
+  * {
+    border-color: rgba(249, 250, 251, 0.08);
+  }
+
+  ::selection {
+    background-color: rgba(249, 250, 251, 0.2);
+    color: #FFFFFF;
+  }
+
+  /* Custom Scrollbar for Technological Feel */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #030712;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(249, 250, 251, 0.15);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(249, 250, 251, 0.3);
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(249, 250, 251, 0.08);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(249, 250, 251, 0.3);
+  }
+}
