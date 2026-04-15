@@ -11,7 +11,7 @@ const Skills = () => {
     {
       title: "Backend",
       icon: <Server size={18} />,
-      skills: ["Node.js", "PHP", "Express"]
+      skills: ["Node.js", "PHP", "Express", "Laravel"]
     },
     {
       title: "Base de Datos",
@@ -21,7 +21,7 @@ const Skills = () => {
     {
       title: "Herramientas",
       icon: <Wrench size={18} />,
-      skills: ["Git", "GitHub", "Figma", "VS Code"]
+      skills: ["Git", "GitHub", "Figma", "VS Code", "Stitch AI", "Antigravity Code Editor"]
     }
   ];
 

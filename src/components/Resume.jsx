@@ -8,7 +8,7 @@ const Resume = ({ onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] bg-[#030712] overflow-y-auto animate-in fade-in duration-500 print:bg-white">
+    <div className="resume-print-container fixed inset-0 z-[100] bg-[#030712] overflow-y-auto animate-in fade-in duration-500 print:absolute print:h-auto print:overflow-visible print:bg-white">
       
       {/* Dynamic Background (Hidden on Print) */}
       <div className="fixed inset-0 -z-10 overflow-hidden print:hidden">
@@ -113,7 +113,7 @@ const Resume = ({ onClose }) => {
               <section className="space-y-8">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300 border-b border-slate-200 pb-3">Tecnologías</h3>
                 <div className="flex flex-wrap gap-2">
-                  {['React.js', 'Next.js', 'Tailwind', 'Node.js', 'MySQL', 'PostgreSQL', 'MongoDB', 'Git', 'PHP'].map(s => (
+                  {['React.js', 'Next.js', 'Tailwind', 'Node.js', 'MySQL', 'PostgreSQL', 'MongoDB', 'Git', 'PHP', 'Antigravity IDE', 'Stitch AI'].map(s => (
                     <span key={s} className="px-3 py-1.5 bg-white border border-slate-200 rounded-md text-[9px] font-black text-slate-600 uppercase shadow-sm">
                       {s}
                     </span>
@@ -246,24 +246,42 @@ const Resume = ({ onClose }) => {
             size: A4;
             margin: 0 !important;
           }
-          body {
+          html, body {
             background: white !important;
             margin: 0 !important;
             padding: 0 !important;
+            width: 210mm !important;
+            height: 297mm !important;
+            overflow: hidden !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
-          .fixed, .sticky { display: none !important; }
-          .min-h-full { height: auto !important; padding: 0 !important; overflow: visible !important; }
+          body * { visibility: hidden; }
+          .resume-print-container, .resume-print-container * { visibility: visible !important; }
+          .resume-print-container { 
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 210mm !important;
+            height: 297mm !important;
+            overflow: hidden !important;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+          /* Enforce exactly 1 page */
+          .min-h-full { height: 100% !important; padding: 0 !important; overflow: hidden !important; }
           .w-\\[210mm\\] { 
             width: 210mm !important; 
-            min-height: 297mm !important; 
+            height: 297mm !important; 
+            max-height: 297mm !important;
             margin: 0 !important; 
             box-shadow: none !important;
             border: none !important;
-            page-break-after: avoid;
+            overflow: hidden !important;
+            page-break-inside: avoid !important;
+            page-break-after: avoid !important;
           }
-          aside { min-height: 297mm !important; }
+          aside { height: 100% !important; overflow: hidden !important; }
           * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
           
           /* Force shadow and background preservation for specific elements if browser strips them */
